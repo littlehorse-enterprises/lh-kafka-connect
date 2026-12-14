@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressions xmlns="https://jeremylong.github.io/DependencyCheck/dependency-suppression.1.4.xsd">
+    <suppress>
+        <notes>The advisory affects the ISO-8601 validation regex in the jsonata npm package.
+            Dashjoin's Java implementation of $toMillis uses JDK date parsers for ISO timestamps.
+            https://github.com/advisories/GHSA-86vw-mfpg-wwv9</notes>
+        <packageUrl>pkg:maven/com.dashjoin/jsonata@0.9.11</packageUrl>
+        <cve>CVE-2026-52746</cve>
+    </suppress>
+    <suppress>
+        <notes>The advisory affects the baggage parser in the @opentelemetry/core npm package.
+            The Java API limits incoming baggage to 8192 characters and 64 entries.
+            The Java common and context JARs contain no baggage propagator.
+            https://github.com/advisories/GHSA-8988-4f7v-96qf</notes>
+        <packageUrl regex="true">^pkg:maven/io\.opentelemetry/opentelemetry-(api|common|context)@1\.63\.0$</packageUrl>
+        <cve>CVE-2026-54285</cve>
+    </suppress>
+</suppressions>

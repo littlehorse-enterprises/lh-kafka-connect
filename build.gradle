@@ -1,5 +1,21 @@
 plugins {
     id "com.diffplug.spotless"
+    id "org.owasp.dependencycheck"
+}
+
+dependencyCheck {
+    nvd.datafeedUrl.set("https://dependency-check.github.io/DependencyCheck_Builder/nvd_cache/nvdcve-{0}.json.gz")
+    suppressionFiles = [rootProject.file("gradle/dependency-check-suppressions.xml").absolutePath]
+
+    // Scan resolved Gradle dependencies across the connector and its examples.
+    scanSet = []
+    analyzers.assemblyEnabled.set(false)
+    analyzers.nodePackage.enabled.set(false)
+    analyzers.nodeAudit.enabled.set(false)
+    analyzers.nodeAudit.yarnEnabled.set(false)
+    analyzers.nodeAudit.pnpmEnabled.set(false)
+    analyzers.retirejs.enabled.set(false)
+    analyzers.ossIndex.password.set(providers.environmentVariable("SONATYPE_GUIDE_TOKEN"))
 }
 
 allprojects{
@@ -29,6 +45,15 @@ allprojects{
     configurations.all {
         // Always fetch the latest LittleHorse snapshots instead of using Gradle's 24h cache.
         resolutionStrategy.cacheChangingModulesFor 0, "seconds"
+    }
+
+    dependencies {
+        // Override transitive dependencies
+        constraints {
+            // JSON-java comes from the Apicurio serde. Kafka brings zstd-jni into the example producers.
+            implementation "org.json:json:${orgJsonVersion}"
+            runtimeOnly "com.github.luben:zstd-jni:${zstdJniVersion}"
+        }
     }
 
     spotless {

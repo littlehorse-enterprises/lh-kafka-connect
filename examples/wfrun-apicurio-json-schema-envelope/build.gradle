@@ -12,6 +12,7 @@ dependencies {
 
     // kafka + apicurio json schema serde (used by the producer)
     implementation "org.apache.kafka:kafka-clients:${kafkaVersion}"
+    implementation platform("io.vertx:vertx-stack-depchain:${vertxVersion}")
     implementation "io.apicurio:apicurio-registry-jsonschema-serde-kafka:${apicurioVersion}"
 
     // log

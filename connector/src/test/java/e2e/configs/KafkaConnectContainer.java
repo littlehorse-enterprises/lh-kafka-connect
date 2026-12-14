@@ -57,7 +57,7 @@ public class KafkaConnectContainer extends GenericContainer<KafkaConnectContaine
                 .withEnv(CONNECT_LISTENERS, "http://0.0.0.0:" + DEFAULT_PORT)
                 .withEnv(CONNECT_REST_PORT, String.valueOf(DEFAULT_PORT))
                 .withAdvertisedPort(DEFAULT_ADVERTISED_PORT)
-                .waitingFor(Wait.forLogMessage(".*\"GET /connectors HTTP/1.1\" 200.*", 1));
+                .waitingFor(Wait.forHttp("/connectors").forPort(DEFAULT_PORT).forStatusCode(200));
     }
 
     public KafkaConnectContainer withKafkaBootstrapServers(final String bootstrapServers) {
